@@ -12,7 +12,7 @@ from askbot.conf.static_settings import settings as django_settings
 import askbot
 import django
 import os
-import pkg_resources
+import importlib
 import re
 import sys
 import urllib.request, urllib.parse, urllib.error
@@ -262,7 +262,7 @@ def test_specs(req):
 
     if not req.specs:
         return
-    mod_ver = pkg_resources.get_distribution(req.name).version
+    mod_ver = importlib.metadata.version(req.name)
     mod_ver = map_int(mod_ver.split('.'))
     try:
         for spec in req.specs:
